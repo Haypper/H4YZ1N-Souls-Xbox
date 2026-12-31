@@ -1,0 +1,7 @@
+H4 SOULS XBOX — INSTALAR NO XBOX ONE S (DevMode)
+1) No Xbox: Dev Mode > Device Portal (anote o endereco https://IP:11443 e o codigo de pareamento se pedir).
+2) No iPhone/PC na mesma rede: abra o Device Portal, entre com o usuario/senha do DevMode.
+3) My games & apps > Add > escolha H4SoulsXbox_4.0.0.0_x64.msix (ou .appx), depois Dependencies/x64/*.appx se pedir, e H4SoulsXbox.cer se pedir certificado.
+4) Install/Deploy, volte ao Dev Mode e abra H4 Souls.
+Sem instalar: Edge do Xbox > https://haypper.github.io/H4YZ1N-Souls-Xbox/
+Controle: X ataque, B esquiva, LB parry, LT magia, RB arma, RT magia, View inventario, A interagir, Y frasco.

@@ -1,0 +1,51 @@
+name: Build H4 Souls Xbox
+on:
+  push:
+    paths: ['Xbox/**', 'index.html', '.github/workflows/build-h4souls-xbox.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decodificar assets e copiar jogo
+        shell: pwsh
+        run: |
+          Get-ChildItem Xbox/H4SoulsXbox/Assets/*.png.b64 | ForEach-Object {
+            $destino = $_.FullName -replace '\.b64$',''
+            [IO.File]::WriteAllBytes($destino, [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
+          }
+          Copy-Item index.html Xbox/H4SoulsXbox/index.html -Force
+          Get-ChildItem Xbox/H4SoulsXbox/Assets
+      - name: Gerar certificado temporario
+        shell: pwsh
+        run: |
+          $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=H4YZ1N" `
+            -KeyUsage DigitalSignature -FriendlyName "H4SoulsXbox" `
+            -CertStoreLocation "Cert:\CurrentUser\My" `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $senha = ConvertTo-SecureString -String "h4souls" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath Xbox/H4SoulsXbox/H4SoulsXbox_TemporaryKey.pfx -Password $senha
+          Export-Certificate -Cert $cert -FilePath H4SoulsXbox.cer
+      - name: Compilar appx x64
+        shell: pwsh
+        run: |
+          $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
+          & $msbuild Xbox/H4SoulsXbox/H4SoulsXbox.csproj /restore /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:PackageCertificatePassword=h4souls
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Montar pacote DevMode
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force pacote/Dependencies/x64 | Out-Null
+          $appx = Get-ChildItem -Recurse Xbox/H4SoulsXbox/AppPackages -Include *.appx | Where-Object { $_.FullName -notmatch 'Dependencies' } | Select-Object -First 1
+          if (-not $appx) { throw "appx nao gerado" }
+          Copy-Item $appx.FullName ("pacote/" + ($appx.BaseName + ".msix"))
+          Copy-Item $appx.FullName ("pacote/" + $appx.Name)
+          Copy-Item H4SoulsXbox.cer pacote/
+          Get-ChildItem -Recurse Xbox/H4SoulsXbox/AppPackages -Include *.appx | Where-Object { $_.FullName -match 'Dependencies' } | ForEach-Object { Copy-Item $_.FullName pacote/Dependencies/x64/ -Force }
+          Copy-Item LEIA-ME.txt pacote/ -ErrorAction SilentlyContinue
+          Get-ChildItem -Recurse pacote | Select-Object FullName,Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4Souls-Xbox-DevMode
+          path: pacote/**
