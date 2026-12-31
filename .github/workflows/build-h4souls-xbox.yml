@@ -38,7 +38,7 @@ jobs:
           Copy-Item $appx.FullName pacote/
           Get-ChildItem Xbox -Recurse -Include *.appx,*.msix | Where-Object { $_.FullName -match 'Dependencies' } | ForEach-Object { Copy-Item $_.FullName pacote/Dependencies/x64/ -Force }
           Copy-Item H4Souls.cer pacote/
-          Copy-Item LEIA-ME-INSTALACAO.txt pacote/
+          Copy-Item LEIA-ME.txt pacote/
           Get-ChildItem pacote -Recurse | Format-Table FullName,Length
       - uses: actions/upload-artifact@v4
         with:
