@@ -1,0 +1,30 @@
+H4 SOULS v7 — CRÉDITOS DOS ASSETS REAIS (~45 MB)
+Jogo por H4YZ1N @XzFelipeZs. Assets livres de terceiros abaixo, com fonte e licença.
+
+== TEXTURAS PBR + CÉU — Poly Haven (CC0 1.0, domínio público) ==
+Fonte: https://polyhaven.com (arquivos em dl.polyhaven.org). Licença CC0:
+https://polyhaven.com/license — uso livre, sem obrigação de crédito (creditado aqui mesmo assim).
+- assets-v7/tex/chao_*     = cobblestone_03 (diffuse+normal 2K, roughness 1K) — chão da cidade
+- assets-v7/tex/rua_*      = cobblestone_square (diffuse 2K, normal 1K) — avenida e praça
+- assets-v7/tex/tijolo_*   = brick_moss_001 (diffuse+normal 2K, roughness 1K) — fachadas (janelas desenhadas por cima no jogo)
+- assets-v7/tex/muralha_*  = medieval_wall_01 (diffuse+normal 2K, roughness 1K) — muralhas, portões, castelo
+- assets-v7/tex/telha_*    = grey_roof_tiles (diffuse 2K, normal+roughness 1K) — telhados
+- assets-v7/tex/madeira_*  = dark_wooden_planks (diffuse 2K, normal 1K) — portas, barris, troncos, interiores
+- assets-v7/tex/floresta_* = forest_ground_04 (diffuse 2K, normal 1K) — chão da floresta
+- assets-v7/tex/cripta_*   = dark_rock_02 (diffuse 2K, normal 1K) — dungeon Cripta da Chuva
+- assets-v7/ceu-noite.jpg  = moonless_golf (HDRI noturno, JPG tonemapped redimensionado de 8192x4096 pra 4096x2048) — céu
+
+== ÁUDIO — OpenGameArt.org ==
+- assets-v7/audio/chuva.ogg        = "Amb Rain Loop 1" por Kresiek The Furry — CC0 — https://opengameart.org/content/amb-rain-loop-1 (loop de chuva 88s)
+- assets-v7/audio/musica-dark.ogg  = "Dark Theme" por JaggedStone — CC0 — https://opengameart.org/content/dark-theme (música de exploração)
+- assets-v7/audio/musica-boss.mp3  = "Battle Theme" por Wolfgang_ — CC0 — https://opengameart.org/content/battle-theme-0 (música de boss)
+- assets-v7/audio/rugido.ogg       = "CC0 Deep Monster Roar" por trazzz123 — CC0 — https://opengameart.org/content/cc0-deep-monster-roar (convertido de WAV pra OGG, cauda cortada)
+- assets-v7/audio/fogueira.ogg     = "Fireplace Sound Loop" por PagDev — CC0 — https://opengameart.org/content/fireplace-sound-loop (convertido de WAV pra OGG, 24s em loop)
+- assets-v7/audio/trovao.ogg       = trecho de "Rain and Thunder Loop" por DoKashiteru — CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/) — https://opengameart.org/content/rain-and-thunder-loop (recorte do trovão, convertido pra OGG)
+- assets-v7/audio/passo1-4.ogg     = "Fantozzi's Footsteps (grass/sand/stone)" por Fantozzi — CC0 — https://opengameart.org/content/fantozzis-footsteps-grasssand-stone (passos em pedra)
+- assets-v7/audio/lamina1-3.ogg, metal1-3.ogg, criatura-dor.ogg, criatura-morte.ogg, rugido-curto.ogg, magia-fogo.ogg
+                                = "80 CC0 RPG SFX" por rubberduck — CC0 — https://opengameart.org/content/80-cc0-rpg-sfx
+
+== JÁ EXISTIA NA v6 ==
+- Sons embutidos whoosh/boom/pop: Pixabay (DRAGON-STUDIO / SoundReality), licença Pixabay.
+- Three.js r128 embutido: MIT, © Three.js Authors.

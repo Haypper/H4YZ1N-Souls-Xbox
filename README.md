@@ -1,4 +1,9 @@
-# H4 Souls Xbox
-Souls refeito por H4YZ1N @XzFelipeZs. Xbox One S DevMode/Edge, sem multiplayer.
-Jogar: https://haypper.github.io/H4YZ1N-Souls-Xbox/
-DevMode: Actions > Build H4 Souls Xbox > artefato H4Souls-Xbox-DevMode (.msix+.cer+Dependencies), instalar pelo Device Portal.
+# H4 Souls Xbox v7
+Souls refeito por H4YZ1N @XzFelipeZs. Sem multiplayer. Alvo: Xbox One S DevMode/Edge.
+v7: assets reais ~45 MB (sem padding) — texturas PBR Poly Haven CC0 2K+normal/roughness (chão cobblestone_03, avenida/praça cobblestone_square, fachadas brick_moss_001 com janelas por cima, muralha medieval_wall_01, telha grey_roof_tiles, madeira dark_wooden_planks, floresta forest_ground_04, cripta dark_rock_02) + céu noturno real moonless_golf 4096x2048 + áudio OpenGameArt CC0/CC-BY (chuva loop 88s, música dark, música de boss com rugido, fogueira por distância, trovão, passos em pedra, lâmina/metal/criatura, magia de fogo). Fontes/licenças em CREDITS.txt. Assets em `assets-v7/` (caminho relativo): abrir hospedado (Pages/Edge/servidor local); via file:// cai pro procedural+embutido da v6 sem travar. Manifest 7.0.0.0, qualidade adaptativa mantida. Não publicado ainda (push/Pages aguardando aprovação; .appx atual segue v4).
+v6: animação procedural + DASH (RT/Shift, i-frames, fantasmas, stamina 12) + buffer de combo + sons Pixabay embutidos sincronizados + 3 interiores exploráveis com baú (Taverna +700, Cabana +900, Capela +900) + shader leve One S (poça com ondulação, aura fresnel, pixel ratio adaptativo).
+v5: combate Wukong (bastão/combo 4/foco/pesado RB/U, postura D-pad↑/T, esquiva perfeita) + 3 bosses próprios (Guardião: onda esmagadora; Rainha dos Vaga-Lumes: investida+tiros; Senhor da Cripta: teleporte+rajada), enfurecem <50% HP.
+v4: mundo maior 360x360 — bairro sul, floresta (170 árvores/vaga-lumes), dungeon Cripta da Chuva, montanhas, área no HUD/banner.
+v3: gráfico modelo 1, avenida, árvore dourada, fogueira forte. Three.js r128 embutido (sem CDN).
+v2: inventário (View/I), 5 armas, 3 magias com MP, nível na fogueira (L), progresso salvo.
+Jogar: hospedar a pasta (Pages) e abrir no Edge do Xbox. Casca UWP aponta pro GitHub Pages Haypper/H4YZ1N-Souls-Xbox (publicar index.html + assets-v7/ na raiz).

@@ -1,7 +1,21 @@
-H4 SOULS XBOX — INSTALAR NO XBOX ONE S (DevMode)
-1) No Xbox: Dev Mode > Device Portal (anote o endereco https://IP:11443 e o codigo de pareamento se pedir).
-2) No iPhone/PC na mesma rede: abra o Device Portal, entre com o usuario/senha do DevMode.
-3) My games & apps > Add > escolha H4SoulsXbox_4.0.0.0_x64.msix (ou .appx), depois Dependencies/x64/*.appx se pedir, e H4SoulsXbox.cer se pedir certificado.
-4) Install/Deploy, volte ao Dev Mode e abra H4 Souls.
-Sem instalar: Edge do Xbox > https://haypper.github.io/H4YZ1N-Souls-Xbox/
-Controle: X ataque, B esquiva, LB parry, LT magia, RB arma, RT magia, View inventario, A interagir, Y frasco.
+H4 SOULS XBOX v7 — H4YZ1N (assets reais ~45 MB)
+
+COMO ABRIR (importante na v7):
+- Jeito certo: hospedado — GitHub Pages (Haypper/H4YZ1N-Souls-Xbox, publicar index.html + pasta assets-v7/ na raiz) e abrir no Edge do Xbox One S, ou a casca DevMode que aponta pro Pages. Também funciona em qualquer servidor local (ex.: python -m http.server na pasta do jogo).
+- Abrir o index.html direto como arquivo (file://) pode bloquear o carregamento da pasta assets-v7/ no navegador: aí o jogo abre igual, mas com as texturas procedurais e sons embutidos da v6 (fallback automático, sem travar). No canto inferior direito aparece "v7 assets reais: texturas X/9 · áudio Y/20" pra conferir se carregou tudo.
+
+v7 (31/12/2026): assets REAIS no lugar de só procedural — nada de arquivo vazio pra inflar tamanho.
+- Texturas PBR Poly Haven CC0 (diffuse 2K + normal + roughness onde coube): chão de pedra (cobblestone_03), avenida/praça (cobblestone_square), fachadas de tijolo com musgo + janelas acesas por cima (brick_moss_001), muralhas/castelo medieval (medieval_wall_01), telhados (grey_roof_tiles), madeira escura (dark_wooden_planks), chão da floresta (forest_ground_04), cripta (dark_rock_02) e céu noturno real equiret (moonless_golf 4096x2048). Fontes/licenças em CREDITS.txt.
+- Áudio real OpenGameArt CC0/CC-BY: chuva em loop 88s, música dark de exploração, música de boss (entra perto de boss, com rugido na primeira vez e ao enfurecer), fogueira com volume por distância, trovão de verdade no relâmpago, passos em pedra andando, lâmina/metal/criatura nos acertos e parry, magia de fogo. Sons Pixabay da v6 continuam por baixo (whoosh/boom/pop).
+- Manifest 7.0.0.0. Qualidade adaptativa da v6 mantida (pixel ratio cai se o One S engasgar). Backup da v6: index-v6-backup.html.
+- Conferido headless (Chrome/WebGL servido local): entra, anda, dash, texturas 9/9 e áudios 20/20 carregando/decodificando, música troca no boss, console sem erro. FPS/controle/som no Xbox One S: testar no aparelho.
+- NÃO publicado ainda: push no GitHub/Pages e recompilar casca DevMode aguardam aprovação. O .appx instalável atual continua sendo a v4.
+
+DevMode: compile H4SoulsXbox.csproj (Release x64) no Visual Studio/GitHub Actions Windows, gere .msix+.cer, instale pelo Device Portal > Add/Install app. A casca aponta pro GitHub Pages Haypper/H4YZ1N-Souls-Xbox (publicar index.html + assets-v7/ na raiz).
+
+v6: animação procedural + DASH (RT/Shift, i-frames, fantasmas, stamina 12) + buffer de combo + sons Pixabay embutidos sincronizados + 3 interiores exploráveis com baú (Taverna da Chuva +700, Cabana da Floresta +900, Capela do Leste +900) + shader leve One S (poça com ondulação, aura fresnel, pixel ratio adaptativo).
+Controle: X combo bastão (4 golpes), RB pesado com foco, D-pad cima postura bastão/arma, B esquiva perfeita (+foco), RT dash, LB parry, LT magia, D-pad direita arma, D-pad esquerda magia, View inventário, A interagir/equipar, Y frasco. Teclado: J combo, U pesado, T postura, Shift dash, WASD move.
+v5: combate Wukong (bastão/combo de 4/foco/pesado), 3 bosses com skin/estilo próprios (Guardião da Cidade, Rainha dos Vaga-Lumes, Senhor da Cripta), enfurecem <50% HP.
+v4: mundo maior 360x360 — bairro sul, floresta (170 árvores, vaga-lumes), dungeon Cripta da Chuva, céu gradiente (substituído pelo céu real na v7), montanhas.
+v3: avenida de pedra, portão em arco, estandartes, árvore dourada, fogueira com brasas.
+v2: inventário, 5 armas, 3 magias com MP, nível na fogueira, save no navegador.
