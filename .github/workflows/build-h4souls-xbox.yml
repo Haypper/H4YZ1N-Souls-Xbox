@@ -15,36 +15,31 @@ jobs:
             $destino = $_.FullName -replace '\.b64$',''
             [IO.File]::WriteAllBytes($destino, [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
           }
-          Copy-Item index.html Xbox/H4SoulsXbox/index.html -Force
-          Get-ChildItem Xbox/H4SoulsXbox/Assets
+          Copy-Item index.html Xbox/H4SoulsXbox/Assets/game.html -Force
+          Get-ChildItem Xbox/H4SoulsXbox/Assets | Format-Table Name,Length
       - name: Gerar certificado temporario
         shell: pwsh
         run: |
-          $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=H4YZ1N" `
-            -KeyUsage DigitalSignature -FriendlyName "H4SoulsXbox" `
-            -CertStoreLocation "Cert:\CurrentUser\My" `
-            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
-          $senha = ConvertTo-SecureString -String "h4souls" -Force -AsPlainText
-          Export-PfxCertificate -Cert $cert -FilePath Xbox/H4SoulsXbox/H4SoulsXbox_TemporaryKey.pfx -Password $senha
-          Export-Certificate -Cert $cert -FilePath H4SoulsXbox.cer
+          $cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=Haypper' -KeyUsage DigitalSignature -FriendlyName 'H4Souls' -CertStoreLocation 'Cert:\CurrentUser\My' -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}')
+          $pwd = ConvertTo-SecureString 'h4souls' -AsPlainText -Force
+          Export-PfxCertificate -Cert $cert -FilePath Xbox/H4SoulsXbox/H4Souls_TemporaryKey.pfx -Password $pwd | Out-Null
+          Export-Certificate -Cert $cert -FilePath H4Souls.cer | Out-Null
+      - uses: microsoft/setup-msbuild@v2
       - name: Compilar appx x64
         shell: pwsh
         run: |
-          $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
-          & $msbuild Xbox/H4SoulsXbox/H4SoulsXbox.csproj /restore /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:PackageCertificatePassword=h4souls
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Montar pacote DevMode
+          msbuild Xbox/H4SoulsXbox/H4SoulsXbox.csproj /restore /p:Configuration=Release /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:PackageCertificateKeyFile=H4Souls_TemporaryKey.pfx /p:PackageCertificatePassword=h4souls
+      - name: Montar pacote Dev Mode
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force pacote/Dependencies/x64 | Out-Null
-          $appx = Get-ChildItem -Recurse Xbox/H4SoulsXbox/AppPackages -Include *.appx | Where-Object { $_.FullName -notmatch 'Dependencies' } | Select-Object -First 1
-          if (-not $appx) { throw "appx nao gerado" }
-          Copy-Item $appx.FullName ("pacote/" + ($appx.BaseName + ".msix"))
-          Copy-Item $appx.FullName ("pacote/" + $appx.Name)
-          Copy-Item H4SoulsXbox.cer pacote/
-          Get-ChildItem -Recurse Xbox/H4SoulsXbox/AppPackages -Include *.appx | Where-Object { $_.FullName -match 'Dependencies' } | ForEach-Object { Copy-Item $_.FullName pacote/Dependencies/x64/ -Force }
-          Copy-Item LEIA-ME.txt pacote/ -ErrorAction SilentlyContinue
-          Get-ChildItem -Recurse pacote | Select-Object FullName,Length
+          $appx = Get-ChildItem Xbox -Recurse -Include *.appx,*.msix | Select-Object -First 1
+          if (-not $appx) { Get-ChildItem Xbox -Recurse -File | Select-Object FullName; throw 'appx/msix nao gerado' }
+          Copy-Item $appx.FullName pacote/
+          Get-ChildItem Xbox -Recurse -Include *.appx,*.msix | Where-Object { $_.FullName -match 'Dependencies' } | ForEach-Object { Copy-Item $_.FullName pacote/Dependencies/x64/ -Force }
+          Copy-Item H4Souls.cer pacote/
+          Copy-Item LEIA-ME-INSTALACAO.txt pacote/
+          Get-ChildItem pacote -Recurse | Format-Table FullName,Length
       - uses: actions/upload-artifact@v4
         with:
           name: H4Souls-Xbox-DevMode
