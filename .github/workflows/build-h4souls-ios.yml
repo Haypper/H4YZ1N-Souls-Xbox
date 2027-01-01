@@ -1,0 +1,28 @@
+name: Build H4 Souls iOS IPA
+on:
+  push:
+    paths: ['iOS/**', 'index.html', 'assets-v7/**', '.github/workflows/build-h4souls-ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar IPA sem assinatura
+        run: bash iOS/build.sh
+      - name: Conferir IPA
+        run: |
+          ls -lh iOS/H4Souls-iOS-unsigned.ipa
+          unzip -l iOS/H4Souls-iOS-unsigned.ipa | head -30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4Souls-iOS-IPA
+          path: iOS/H4Souls-iOS-unsigned.ipa
+      - name: Publicar IPA na Release ios-ipa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ios-ipa >/dev/null 2>&1 || gh release create ios-ipa --title "H4 Souls iOS IPA" --notes "IPA sem assinatura, assinar no ESign."
+          gh release upload ios-ipa iOS/H4Souls-iOS-unsigned.ipa --clobber
